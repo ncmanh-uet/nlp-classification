@@ -1,0 +1,28 @@
+BÁO CÁO HW03 - NLP CLASSIFICATION
+
+Bài 1 - Dùng biểu thức chính quy để trích xuất tất cả các số trong chuỗi đề bài.
+Kết quả: 2, 8, 25, 0912203062.
+
+Bài 2 - Dùng biểu thức chính quy để trích xuất tất cả địa chỉ email trong chuỗi đề bài.
+Kết quả: shubhamg199630@gmail.com và priya@yahoo.com.
+
+Bài 3 - Phân loại nhận xét phim IMDB thành tích cực hoặc tiêu cực bằng 5 phương pháp.
+
+Các cặp điểm dưới đây theo thứ tự Accuracy / Macro-F1.
+Mô hình                         Toàn tập test (25.000)   Mẫu chung (200)
+Naïve Bayes + BoW               0,8146 / 0,8138          0,7900 / 0,7890
+Linear SVM + BoW                0,8438 / 0,8438          0,8150 / 0,8149
+Linear SVM + TF-IDF             0,8768 / 0,8767          0,8950 / 0,8949
+Linear SVM + TF-IDF + bigram    0,9030 / 0,9030          0,8900 / 0,8900
+MLP + TF-IDF                    0,8446 / 0,8445          0,8750 / 0,8747
+TextCNN                         0,8622 / 0,8622          0,8650 / 0,8650
+RNN (BiGRU)                     0,8643 / 0,8643          0,8500 / 0,8499
+Gemini API (zero-shot A)        —                        0,9550 / 0,9550
+
+Gemini prompt A xử lý 200 mẫu trong 128,78 giây, dùng 63.684 token và trả về đủ 200 nhãn hợp lệ.
+Prompt B gặp lỗi HTTP 503 sau khi xử lý 20/200 mẫu nên chưa có điểm.
+
+Trên toàn tập test, SVM với TF-IDF và bigram cao nhất, hơn SVM với BoW khoảng 5,92 điểm phần trăm ở cả hai độ đo. Bigram giữ được các cụm như “not good”.
+Trên mẫu chung 200 review, Gemini với prompt A đạt điểm cao nhất.
+
+Nguồn kết quả: src (Bài 1 và 2), executed_notebooks (Bài 3).
