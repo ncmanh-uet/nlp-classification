@@ -1,4 +1,7 @@
 BÁO CÁO HW03 - NLP CLASSIFICATION
+Sinh viên: Nguyễn Công Mạnh
+Mã sinh viên: 24020217
+Link github phần code: https://github.com/ncmanh-uet/nlp-classification
 
 Bài 1 - Dùng biểu thức chính quy để trích xuất tất cả các số trong chuỗi đề bài.
 Kết quả: 2, 8, 25, 0912203062.
@@ -20,9 +23,7 @@ RNN (BiGRU)                     0,8643 / 0,8643          0,8500 / 0,8499
 Gemini API (zero-shot A)        —                        0,9550 / 0,9550
 
 Gemini prompt A xử lý 200 mẫu trong 128,78 giây, dùng 63.684 token và trả về đủ 200 nhãn hợp lệ.
-Prompt B gặp lỗi HTTP 503 sau khi xử lý 20/200 mẫu nên chưa có điểm.
+Gemini prompt B chưa chạy xong vì đã đạt hạn mức free
 
-Trên toàn tập test, SVM với TF-IDF và bigram cao nhất, hơn SVM với BoW khoảng 5,92 điểm phần trăm ở cả hai độ đo. Bigram giữ được các cụm như “not good”.
+Trên toàn tập test, SVM với TF-IDF và bigram cao nhất, hơn SVM với BoW khoảng 5,92% ở cả hai độ đo.
 Trên mẫu chung 200 review, Gemini với prompt A đạt điểm cao nhất.
-
-Nguồn kết quả: src (Bài 1 và 2), executed_notebooks (Bài 3).
